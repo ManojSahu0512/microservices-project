@@ -1,0 +1,46 @@
+server:
+  port: 8084
+
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: USERSERVICE
+          uri: lb://USERSERVICE
+          predicates:
+            - Path=/users/**
+        - id: HOTELSERVICE
+          uri: lb://HOTELSERVICE
+          predicates:
+            - Path=/hotels, /hotels/**
+        - id: RATINGSERVICE
+          uri: lb://RATINGSERVICE
+          predicates:
+            - Path=/ratings, /ratings/**
+#  security:
+#    oauth2:
+#      resourceserver:
+#        jwt:
+#          issuer-uri: https://dev-gnml7exvc0f28mpu.us.auth0.com/
+#          audience: api://default
+#          client-id: LL8Cgva0zgXPrhSGQoswQx7uBjCFNxyO
+#          client-secret: TduK7tFsTK_moTROUX94ZaeC8ImxyNqfj8LpacoFpYcGkjay_2FV8LwJo5AhKMoq
+#          scopes: openid, profile, email, offline_access
+#
+
+eureka:
+  instance:
+    prefer-ip-address: true
+  client:
+    fetch-registry: true
+    register-with-eureka: true
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
