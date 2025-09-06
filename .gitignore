@@ -1,0 +1,22 @@
+# Maven / Gradle build
+target/
+build/
+
+# IntelliJ / Eclipse / VSCode
+.idea/
+.vscode/
+*.iml
+*.classpath
+*.project
+*.settings/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Credentials
+application.yml
+application.properties
